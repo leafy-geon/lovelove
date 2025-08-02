@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>mi amore~</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffe6f0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background container */
+    .background-cards {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 60px;
+      padding: 50px;
+      z-index: 0;
+    }
+
+    /* Photo cards */
+    .card {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      transform: rotate(-2deg);
+    }
+
+    .card:nth-child(2n) {
+      transform: rotate(2deg);
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Side message box */
+    .message {
+      position: absolute;
+      top: 50%;
+      right: -120px;
+      transform: translateY(-50%);
+      background: #ff99cc;
+      color: white;
+      font-size: 14px;
+      font-weight: normal;
+      padding: 10px 12px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      text-align: left;
+      line-height: 1.4;
+      width: 150px;
+      height: auto;
+      word-wrap: break-word;
+    }
+
+    .card:hover .message {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.02);
+    }
+
+    /* Foreground content */
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .image-frame {
+      border: 8px solid #ff99cc;
+      border-radius: 50%;
+      padding: 8px;
+      background-color: white;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .image-frame img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* Play button + hover audio */
+    .audio-wrapper {
+      margin-top: 25px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .play-button {
+      width: 60px;
+      height: 60px;
+      background: #ff99cc;
+      border: none;
+      border-radius: 50%;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    .play-button:hover {
+      background: #ff66b2;
+      transform: scale(1.1);
+    }
+
+    .audio-container {
+      position: absolute;
+      top: 50%;
+      left: 70px;
+      transform: translateY(-50%);
+      width: 0;
+      overflow: hidden;
+      transition: width 0.4s ease;
+    }
+
+    .audio-wrapper:hover .audio-container {
+      width: 250px;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 8 spaced background cards -->
+  <div class="background-cards">
+    <div class="card">
+      <img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/526555924_1265081825408989_671644334787254402_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFoFlbWYaqcWvsZ0ObokTKPg7YE8IOW2hSDtgTwg5baFI52J00mQwn1oaK1lFvPfteopBalpswxPyMrH0phYJwg&_nc_ohc=k1EmmyBkwR8Q7kNvwFt9Ia0&_nc_oc=AdlBiSYnvzUjdHHrFdzCOOQ0SmczGiJU4fsbVsrPMwdF2wBG9joQn8GTHpXtdDEYCq4&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=ikUni1L8MADhXmc0-8g7_Q&oh=00_AfTQHrW54TUtv5wRutSErN4A1j8B94-D1clhBInOcmfIvg&oe=6893D00C" alt="">
+      <div class="message">My wife, I love you so much. I’m forever thankful that I have you in this miserable life. I hope we keep on loving each other through thick and thin!</div>
+    </div>
+    <div class="card"><img src="https://scontent.fmnl3-2.fna.fbcdn.net/v/t39.30808-6/527236075_1265179702065868_5540849812109129163_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGAcg2B3buajqdbD8xEDoJ6wdd3_aG7AffB13f9obsB93d3f90nMVmvtEuDFZyjBMFAvQ598AhFtudhhNcpws8J&_nc_ohc=c3hXwc4RLYsQ7kNvwHaM9pa&_nc_oc=AdnKTsm7qNwhMGKK3PSUL-O7zU7jl9Yqbj0TdkL9gMWKyTuIqBkWIX4H9QMNbweQlko&_nc_zt=23&_nc_ht=scontent.fmnl3-2.fna&_nc_gid=1tLlTxf59IT7P_0HXWPEUg&oh=00_AfRF2RthPN_zyYiqBDw77K-i4yyQ-PmjKttiCD57oXZYow&oe=6893DF48" alt=""></div>
+    <div class="card">
+      <img src="https://scontent.fmnl3-2.fna.fbcdn.net/v/t39.30808-6/526881642_1265170722066766_5017292237622813910_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFZ-Vd9xrLHM-sVTSZtY-PZcRo84M8DuEdxGjzgzwO4Rw14wqQNpMnKgNvMSIIOtscnP5xG6M9k2V4y8Ve6XxcL&_nc_ohc=TeeBjLlYV_IQ7kNvwGH67bN&_nc_oc=Adm5laTghVDEP-MililcLxjfpvxExkaIoLTJ7EzQRcRVZTLOGQvyiJuKBd8S0NFbuaI&_nc_zt=23&_nc_ht=scontent.fmnl3-2.fna&_nc_gid=-mcKIYsDv-yPfnzKUuifmw&oh=00_AfTMl47NQehgui1Y5VnPP0EeKRgKtKj6dlIyp5-p0rfWHA&oe=6893D788" alt="">
+      <div class="message">Though we are distant, I still love you the same. The thought of losing you haunts me, but your chats make it go away.</div>
+    </div>
+    <div class="card"><img src="https://scontent.fmnl3-3.fna.fbcdn.net/v/t39.30808-6/527529578_1265083088742196_5217333572398441665_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGWOLDn__C9Qt_4IyAZI5lLNYdg7bgB4qE1h2DtuAHiodaRJU4YSAECRqRge5YEYA5NM0dXNshrBoDIxzXuOT61&_nc_ohc=-5hajr8iK6EQ7kNvwG1_a4b&_nc_oc=AdmD0n-uRA1qKByGdXGsEK0btU45B8gFE3NYl3aC1BT9RN83-uK8wAPcNyS14T5NEkA&_nc_zt=23&_nc_ht=scontent.fmnl3-3.fna&_nc_gid=o6Lv8x0hBnCNuAN3y-SLcw&oh=00_AfRf-44C-uDTApiL0NzifGy2uGCYz2p7kxMV2NyBcFcw7g&oe=6893E179" alt=""></div>
+    <div class="card"><img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/526034302_1265179735399198_3024279166208327724_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGTlt_kAp-GhmMVmoGdsnuRObJ108AEF6c5snXTwAQXpyNPwIqEyhhx0MgTzzNvYP1l_MO-WGgeFQeHBBH2_tfH&_nc_ohc=WJIRv0T94MIQ7kNvwHQcr0y&_nc_oc=AdnWdKvXCf6JhsbI5AFG4aX8NW1L2Oc7ZiQIZoskfcKo0-6IRkoU5Chfw3LeIr1Sjm8&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=umFUrfDfA1SvtARNZfi3MA&oh=00_AfSHdLd2sKWGpwQE1yLuw-craNci6JshXfdfNQnIlbjY1w&oe=6893DE54" alt=""></div>
+    <div class="card">
+      <img src="https://scontent.fmnl3-2.fna.fbcdn.net/v/t39.30808-6/528032955_1265082942075544_5952749726876528429_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeGRb4p2p42XthFtwZ6a2U3NFfP9ixOGgGQV8_2LE4aAZLRBVByfbbR9Ef0ckImXuM-KI2VBozHzLRLmvqWQhfFP&_nc_ohc=g7013idvs3sQ7kNvwF4oaLp&_nc_oc=AdkPAHkc5cRGN6DwOkXlvOeUtoAd_3IsOKX4JjeYgn8ry7QFUcqDltKi_Z1Ft4Mhkvg&_nc_zt=23&_nc_ht=scontent.fmnl3-2.fna&_nc_gid=SkJcBpJJx2Cqv92fAXpFIQ&oh=00_AfQaoEWgGPdFKa_AE7PBCVIK67fjKqaSnB5SmnDJUyyL3A&oe=6893E5A1" alt="">
+      <div class="message">I love you always, my love. I’m proud of you and I’ll support you even if we are far apart.</div>
+    </div>
+    <div class="card"><img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/526847836_1265082658742239_1789551144865587352_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeHhDb8LRvmRVl77ysg3YRX4OVKMWybYtms5UoxbJti2a2ACAl_rfTYSX4wyqi_AXpbB9aPKqQVn3kF6a3Gu9C0Z&_nc_ohc=UUGn8epIS5IQ7kNvwFqlDvi&_nc_oc=AdlLj6UMMqVUH3tHMdOEmTyyhJJ96yExf5UalaSnSfPFu7BPTB5oFz68Sp80kx0O5oc&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=pBGH3WIQsKxRfL-5RrEWoQ&oh=00_AfTTyRc_xJpml4iFE-W84u0ox6sOB9COL2s7VFJTzLQcNQ&oe=6893DD9A" alt=""></div>
+    <div class="card"><img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/526620381_1265081955408976_2510619025740683945_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFdNA6k6mwBwgI9HENwySnrzdpSlNPOFcvN2lKU084Vy6Qy0Q5pV13tffDxL_TCqF8dnJ63Bgc75PEG3sMTXkSQ&_nc_ohc=rqFpfrA5DW4Q7kNvwEgjKIP&_nc_oc=Adka8bHGXJQaV8USKX9MRv4OULmh-nYmVK4gi89kfh3EWgzy2lVVkdt4xqC0PjwJY-s&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=5R96jco7o9ew4JwT0XtG4Q&oh=00_AfQO73TDdy_tnwyErMpEl9Aq5rTdMDGM0wpsPlBeXfjVdA&oe=6893F39B" alt=""></div>
+  </div>
+
+  <!-- Foreground content -->
+  <div class="content">
+    <div class="image-frame">
+      <img src="https://scontent.fmnl3-4.fna.fbcdn.net/v/t39.30808-6/528150207_1265182128732292_286897750420304809_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFTgrzoLOSHB-I6--uMqFnpD_IJgPy3rowP8gmA_LeujH2Pk3Tqfy4U4cQFuz4N4mxfslL7AB52NkDpwegd1rU9&_nc_ohc=ei9eZEEnAQ0Q7kNvwFoehV7&_nc_oc=AdntaMPtP0vPNiA8V3ugwnYv6aWgxsLCrU4Yyek9EyMALWJV29Xp8i-4YWklScXFVEY&_nc_zt=23&_nc_ht=scontent.fmnl3-4.fna&_nc_gid=rGMAx01CI8Wni45EVsh6aw&oh=00_AfTqmHWlvvkSDV1pGZiZ-qBIt1C5JxaJVo47h5rqCekutw&oe=6893E4A6" alt="Cute Image">
+    </div>
+
+    <div class="audio-wrapper">
+      <button class="play-button" onclick="toggleAudio()">▶</button>
+      <div class="audio-container">
+        <audio id="bg-audio" controls>
+          <source src="blue.mp3" type="audio/mp3">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('bg-audio');
+    const button = document.querySelector('.play-button');
+
+    function toggleAudio() {
+      if (audio.paused) {
+        audio.play();
+        button.textContent = '⏸';
+      } else {
+        audio.pause();
+        button.textContent = '▶';
+      }
+    }
+  </script>
+</body>
+</html>
